@@ -1,6 +1,6 @@
 ---
 title: 'Code blocks'
-description: 'Display inline code and code blocks'
+description: 'Display inline code and code blocks with custom styling'
 icon: 'code'
 ---
 
@@ -33,3 +33,90 @@ class HelloWorld {
 }
 ```
 ````
+
+## Code groups
+
+Display multiple code variants in tabs using the `CodeGroup` component.
+
+<CodeGroup>
+```javascript Node.js
+const greeting = "Hello, World!";
+console.log(greeting);
+```
+
+```python Python
+greeting = "Hello, World!"
+print(greeting)
+```
+</CodeGroup>
+
+````md
+<CodeGroup>
+```javascript Node.js
+const greeting = "Hello, World!";
+console.log(greeting);
+```
+
+```python Python
+greeting = "Hello, World!"
+print(greeting)
+```
+</CodeGroup>
+````
+
+## Custom code block themes
+
+You can customize the syntax highlighting theme for code blocks by adding a `styling.codeblocks` property to your `docs.json` file. Mintlify uses [Shiki](https://shiki.style) for syntax highlighting and supports all Shiki themes.
+
+### Set a single theme
+
+Use `"dark"` to always display dark-themed code blocks, or `"system"` to match the user's light/dark mode preference (default).
+
+```json docs.json
+{
+  "styling": {
+    "codeblocks": "dark"
+  }
+}
+```
+
+### Set separate light and dark themes
+
+Specify different Shiki themes for light and dark mode by passing an object with `light` and `dark` properties.
+
+```json docs.json
+{
+  "styling": {
+    "codeblocks": {
+      "theme": {
+        "light": "github-light",
+        "dark": "github-dark"
+      }
+    }
+  }
+}
+```
+
+### Popular Shiki themes
+
+Here are some commonly used themes you can choose from:
+
+| Theme | Style |
+| --- | --- |
+| `github-light` | GitHub's light theme |
+| `github-dark` | GitHub's dark theme |
+| `one-dark-pro` | Atom One Dark |
+| `dracula` | Dracula theme |
+| `nord` | Nord color palette |
+| `min-light` | Minimal light theme |
+| `min-dark` | Minimal dark theme |
+| `slack-dark` | Slack-inspired dark theme |
+| `solarized-light` | Solarized light theme |
+| `solarized-dark` | Solarized dark theme |
+| `vitesse-light` | Vitesse light theme |
+| `vitesse-dark` | Vitesse dark theme |
+| `material-theme` | Material theme |
+| `material-theme-lighter` | Material lighter variant |
+| `monokai` | Classic Monokai |
+
+For the full list of available themes, see the [Shiki themes documentation](https://shiki.style/themes).
