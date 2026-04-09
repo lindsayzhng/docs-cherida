@@ -312,6 +312,28 @@ Example: `mintlify`
   </Expandable>
 </ResponseField>
 
+<ResponseField name="styling" type="Styling">
+  Customize the appearance of specific elements.
+  <Expandable title="Styling">
+    <ResponseField name="codeblocks" type="string or object">
+      Controls the syntax highlighting theme for code blocks. Set to `"system"` (default) to match the user's mode, `"dark"` to always use a dark theme, a Shiki theme name, or an object with separate light/dark themes.
+      <Expandable title="Codeblocks">
+        <ResponseField name="theme" type="object">
+          An object specifying different themes for light and dark mode.
+          <Expandable title="Theme">
+            <ResponseField name="light" type="string">
+              A [Shiki theme](https://shiki.style/themes) name for light mode. Example: `github-light`
+            </ResponseField>
+            <ResponseField name="dark" type="string">
+              A [Shiki theme](https://shiki.style/themes) name for dark mode. Example: `github-dark`
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
 <ResponseField name="backgroundImage" type="string">
   A background image to be displayed behind every page. See example with
   [Infisical](https://infisical.com/docs) and [FRPC](https://frpc.io).
